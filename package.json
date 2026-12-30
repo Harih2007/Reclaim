@@ -1,0 +1,1 @@
+{"description":"Reclaim — call the nearest scrap shop, bid only on high-value items.","name":"reclaim","private":true,"scripts":{"dev":"npx --yes serve . -l 3000","start":"npx --yes serve . -l 3000"},"version":"0.1.0"}

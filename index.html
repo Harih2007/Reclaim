@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reclaim — Scrap shops, now on your phone</title>
+<meta name="description" content="Call the nearest verified scrap shop for everyday scrap. Post a photo and get bids only for high-value items like old AC.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+<header class="topbar">
+  <div class="grid12 topbar-inner">
+    <a class="brand span3" href="#/home" data-route="home">RECLAIM<span>.</span></a>
+    <nav class="menu span6" id="mainMenu" aria-label="Main menu">
+      <a href="#/home" data-route="home">Home</a>
+      <a href="#/map" data-route="map">Map</a>
+      <a href="#/bid" data-route="bid">Bid</a>
+      <a href="#/call" data-route="call">Call</a>
+    </nav>
+    <div class="top-action span3">
+      <a class="btn btn-red btn-pill" href="#/call" data-route="call">Call nearest shop</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+  <div class="sticky-strip"><span id="sectionLabel">Home</span><span id="progressPct">0%</span></div>
+</header>
+
+<main id="app">
+<!-- HOME -->
+<section class="page active" data-page="home">
+  <div class="grid12 hero">
+    <div class="span7 hero-copy">
+      <p class="label reveal">Scrap shops, now on your phone</p>
+      <h1 class="display reveal">Scrap at home?<br>Sell it two ways.</h1>
+      <p class="lede reveal">Everyday scrap: call the nearest verified scrap shop. They come home, weigh it, pay you, and the bill is verified online. High-value items like an old AC: post a photo and let nearby shops bid.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-red magnetic" href="#/call" data-route="call">Call nearest shop <span>→</span></a>
+        <a class="btn btn-outline magnetic" href="#/bid" data-route="bid">Get bids for high-value items <span>→</span></a>
+      </div>
+      <div class="stats reveal" id="homeStats"></div>
+    </div>
+    <div class="span5 hero-gl reveal" id="heroGlWrap">
+      <canvas id="heroGl" width="640" height="560" aria-label="3D wireframe scrap geometry"></canvas>
+      <div class="gl-fallback" id="glFallback" hidden><div class="arch"></div><p>Reclaim</p></div>
+      <p class="caption">Fridge · AC · Coil · Sheets · Paper</p>
+    </div>
+  </div>
+
+  <div class="grid12 section" data-section="01 — What Reclaim is">
+    <p class="label span2 reveal">01 — What</p>
+    <div class="span8 reveal"><h2>Local scrap shops, digitalised. Not replaced.</h2>
+    <p class="body muted">India already has the collection network: local scrap shops on every few streets. Reclaim gives them a map presence, verified identity, daily rates and a transaction record — and gives households a fair price, weight proof and a bill.</p></div>
+  </div>
+
+  <div class="grid12 section" data-section="02 — How it works">
+    <p class="label span2 reveal">02 — How</p>
+    <div class="span10">
+      <h2 class="reveal">How it works</h2>
+      <div class="cards4">
+        <article class="card reveal"><strong class="num">01</strong><h3>Find or post</h3><p>Call the nearest shop for everyday scrap, or post a photo for a high-value item.</p></article>
+        <article class="card reveal"><strong class="num">02</strong><h3>Confirm</h3><p>Pickup slot and OTP. Your address and phone stay private until pickup is confirmed.</p></article>
+        <article class="card reveal"><strong class="num">03</strong><h3>Weigh</h3><p>Shop weighs at your door. Actual scale weight with photo proof.</p></article>
+        <article class="card reveal"><strong class="num">04</strong><h3>Pay + bill</h3><p>UPI or cash, digital bill, rate the shop. Verified online.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid12 section" data-section="03 — Two ways to sell">
+    <p class="label span2 reveal">03 — Two ways</p>
+    <div class="span10">
+      <h2 class="reveal">Two ways to sell</h2>
+      <div class="two-ways">
+        <article class="way reveal"><p class="label">Way 1 · Everyday scrap</p><h3>Call nearest shop</h3><p>Paper, iron, plastic, bottles, small metal. No bidding, no waiting. Nearest verified shop comes home, weighs, pays.</p><a class="btn btn-red" href="#/call" data-route="call">Call nearest shop →</a></article>
+        <article class="way way-dark reveal"><p class="label">Way 2 · High-value only</p><h3>Post photo. Shops bid.</h3><p>Old AC, fridge, washing machine, vehicle, bulk metal 100kg+. Shops compete, you accept the best bid.</p><a class="btn btn-white" href="#/bid" data-route="bid">Get bids →</a></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid12 section" data-section="04 — Map">
+    <p class="label span2 reveal">04 — Map</p>
+    <div class="span10">
+      <h2 class="reveal">Shops near you, on a map.</h2>
+      <p class="body muted reveal">Registered shops pin themselves on the map with distance and verified badge. Pilot area: Madhavaram, North Chennai. No shops are shown until real shops register — nothing here is invented.</p>
+      <div class="map-panel reveal" id="homeMapPanel">
+        <iframe title="Map of Madhavaram, Chennai" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=80.1900%2C13.1100%2C80.2750%2C13.1850&amp;layer=mapnik&amp;marker=13.1480%2C80.2310"></iframe>
+      </div>
+      <p class="caption reveal">Map © OpenStreetMap contributors · <a href="#/map" data-route="map">Open full map →</a></p>
+    </div>
+  </div>
+
+  <div class="grid12 section" data-section="05 — Bidding">
+    <p class="label span2 reveal">05 — Bidding</p>
+    <div class="span8 reveal"><h2>Bidding only where it pays.</h2>
+    <p class="body muted">Bidding for a bundle of newspapers wastes everyone's time. Bidding for an old AC, where shop offers differ by thousands, discovers the fair price. That is why Reclaim blocks everyday scrap from bidding and routes it to the nearest shop.</p></div>
+  </div>
+
+  <div class="grid12 section" data-section="06 — Trust">
+    <p class="label span2 reveal">06 — Trust</p>
+    <div class="span10"><h2 class="reveal">Trust, built in.</h2>
+      <div class="cards4">
+        <article class="card reveal"><h3>Verified shops</h3><p>Shop identity and location checked before the verified badge.</p></article>
+        <article class="card reveal"><h3>Pickup OTP</h3><p>Only the confirmed shop can complete your pickup.</p></article>
+        <article class="card reveal"><h3>Weight proof</h3><p>Actual scale weight, optional scale photo, on the bill.</p></article>
+        <article class="card reveal"><h3>Ratings</h3><p>Every completed pickup can rate the shop.</p></article>
+      </div></div>
+  </div>
+
+  <div class="grid12 section" data-section="07 — Rates">
+    <p class="label span2 reveal">07 — Rates</p>
+    <div class="span10"><h2 class="reveal">Daily rate card</h2>
+      <div id="rateCard" class="rate-card reveal"></div>
+      <p class="caption reveal">Rates appear only when registered shops publish them. No invented prices.</p></div>
+  </div>
+
+  <div class="grid12 section" data-section="08 — For shops">
+    <p class="label span2 reveal">08 — For shops</p>
+    <div class="span8 reveal"><h2>Own a scrap shop?</h2>
+    <p class="body muted">Register, pin your shop on the map, publish daily rates, receive pickup calls and bid on high-value items near you.</p>
+    <a class="btn btn-red" href="#/call" data-route="call">Register your shop →</a></div>
+  </div>
+
+  <div class="grid12 section" data-section="Questions">
+    <p class="label span2 reveal">FAQ</p>
+    <div class="span8 reveal">
+      <details><summary>What counts as high-value?</summary><p>Old AC, fridge, washing machine, vehicle, bulk metal 100kg or more, large e-waste lots.</p></details>
+      <details><summary>What about newspapers and iron?</summary><p>Call the nearest shop from the Call page. They come, weigh and pay.</p></details>
+      <details><summary>Is my address public?</summary><p>No. Phone, exact address, OTP and bill stay private to the transaction.</p></details>
+      <details><summary>Why are there no shops yet?</summary><p>Reclaim starts empty on purpose. Real shops, real rates, real pickups only.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<section class="page" data-page="map">
+  <div class="grid12 page-head">
+    <p class="label span2 reveal">Map</p>
+    <div class="span10"><h1 class="reveal">Scrap shops near you.</h1>
+    <p class="lede reveal">Pilot area: Madhavaram, North Chennai. Registered shops appear here with distance and verified badge.</p></div>
+  </div>
+  <div class="grid12">
+    <div class="span8 map-panel map-large reveal">
+      <iframe title="Large map of Madhavaram, Chennai" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=80.1800%2C13.1000%2C80.2900%2C13.1950&amp;layer=mapnik&amp;marker=13.1480%2C80.2310"></iframe>
+    </div>
+    <aside class="span4 reveal"><h2>Nearby shops</h2><div id="mapShopList"></div>
+    <p class="caption">Map © OpenStreetMap contributors</p></aside>
+  </div>
+</section>
+
+<!-- BID -->
+<section class="page" data-page="bid">
+  <div class="grid12 page-head">
+    <p class="label span2 reveal">Bid</p>
+    <div class="span10"><h1 class="reveal">Post a photo. Shops bid.</h1>
+    <p class="lede reveal">High-value items only: old AC, fridge, washing machine, vehicle, bulk metal 100kg+, large e-waste lots. Everyday scrap goes to <a href="#/call" data-route="call">Call nearest shop</a>.</p></div>
+  </div>
+  <div class="grid12">
+    <form class="span6 form reveal" id="listingForm">
+      <h2>Post high-value item</h2>
+      <label>Item type
+        <select name="category" required>
+          <option>Old AC</option><option>Fridge</option><option>Washing machine</option>
+          <option>Vehicle</option><option>Bulk metal</option><option>Large e-waste lot</option>
+        </select></label>
+      <label>Title<input name="title" required placeholder="e.g. 1.5 ton split AC, working"></label>
+      <label>Estimated weight (kg)<input name="weight" type="number" min="1" required placeholder="e.g. 45"></label>
+      <label>Area<input name="area" required placeholder="e.g. Madhavaram"></label>
+      <label>Photo<input name="photo" type="file" accept="image/*"></label>
+      <label>Notes<textarea name="notes" rows="3" placeholder="Condition, age, brand"></textarea></label>
+      <p class="form-error" id="listingError" role="alert"></p>
+      <button class="btn btn-red magnetic" type="submit">Post for bids →</button>
+    </form>
+    <div class="span6 reveal"><h2>Live bids board</h2><div id="bidsBoard"></div></div>
+  </div>
+</section>
+
+<!-- CALL -->
+<section class="page" data-page="call">
+  <div class="grid12 page-head">
+    <p class="label span2 reveal">Call</p>
+    <div class="span10"><h1 class="reveal">Call the nearest scrap shop.</h1>
+    <p class="lede reveal">For everyday scrap: paper, iron, plastic, bottles, small metal. Shop comes home, weighs, pays, bill verified online.</p></div>
+  </div>
+  <div class="grid12">
+    <div class="span7 reveal"><h2>Nearest shops</h2><div id="callShopList"></div>
+      <h2 class="subhead">Your bookings &amp; bills</h2><div id="bookingList"></div></div>
+    <form class="span5 form reveal" id="shopForm">
+      <h2>Register a scrap shop</h2>
+      <label>Shop name<input name="name" required placeholder="e.g. Sri Scrap Traders"></label>
+      <label>Owner name<input name="owner" required></label>
+      <label>Phone<input name="phone" required inputmode="tel" placeholder="10-digit mobile"></label>
+      <label>Area<input name="area" required placeholder="e.g. Madhavaram"></label>
+      <label>Daily iron rate (₹/kg, optional)<input name="ironRate" type="number" min="0" step="0.5" placeholder="Leave blank if not set"></label>
+      <button class="btn btn-red magnetic" type="submit">Register shop →</button>
+      <p class="caption">Registration is stored in this browser for the prototype. Verification happens before the badge in production.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="grid12">
+    <div class="span5"><p class="brand">RECLAIM<span>.</span></p><p class="muted">Your local scrap shop, now on your phone.</p></div>
+    <nav class="span2"><p class="label">Menu</p><a href="#/home" data-route="home">Home</a><a href="#/map" data-route="map">Map</a><a href="#/bid" data-route="bid">Bid</a><a href="#/call" data-route="call">Call</a></nav>
+    <div class="span2"><p class="label">Pilot</p><p>Madhavaram<br>North Chennai</p></div>
+    <div class="span3"><p class="label">Reclaim</p><p class="muted">Prototype. Real shops, real rates, real pickups only.</p></div>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
